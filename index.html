@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ബിരിയാണി ചലഞ്ച്</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@300;400;600&family=Noto+Serif+Malayalam:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --saffron:   #e8a020;
+      --spice:     #b5261e;
+      --cream:     #fdf6ec;
+      --paper:     #f7ede0;
+      --ink:       #2c1810;
+      --ink-soft:  #6b4c3b;
+      --border:    #d9c4a8;
+      --success:   #2d6a4f;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--cream);
+      background-image:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(232,160,32,0.18) 0%, transparent 70%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d9c4a8' fill-opacity='0.25'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      font-family: 'Noto Serif Malayalam', 'Source Serif 4', Georgia, serif;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      max-width: 520px;
+      width: 100%;
+      padding: 0;
+      box-shadow: 0 2px 8px rgba(44,24,16,0.06), 0 12px 40px rgba(44,24,16,0.1);
+      overflow: hidden;
+      animation: rise 0.5s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-top {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-top .hero-img {
+      width: 100%;
+      display: block;
+    }
+
+    .progress-bar {
+      height: 4px;
+      background: rgba(255,255,255,0.2);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--saffron);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    .card-body {
+      padding: 2rem 2.4rem 2.4rem;
+    }
+
+    .field {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: 'Noto Serif Malayalam', serif;
+      color: var(--ink-soft);
+      letter-spacing: 0.01em;
+      margin-bottom: 0.5rem;
+    }
+
+    label span.req {
+      color: var(--spice);
+      margin-left: 2px;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 3px;
+      font-family: 'Noto Serif Malayalam', Georgia, serif;
+      font-size: 1rem;
+      color: var(--ink);
+      background: var(--cream);
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+    input::placeholder { color: #c4aa91; }
+
+    input:focus {
+      border-color: var(--saffron);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(232,160,32,0.15);
+    }
+
+    input.error {
+      border-color: var(--spice);
+      box-shadow: 0 0 0 3px rgba(181,38,30,0.12);
+    }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--spice);
+      margin-top: 0.35rem;
+      min-height: 1.1em;
+      font-style: italic;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      margin-top: 0.5rem;
+      background: var(--spice);
+      color: #fff;
+      border: none;
+      border-radius: 3px;
+      font-family: 'Noto Serif Malayalam', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.12s, box-shadow 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .submit-btn:hover {
+      background: #9a1e18;
+      box-shadow: 0 4px 16px rgba(181,38,30,0.35);
+    }
+
+    .submit-btn:active { transform: scale(0.98); }
+
+    .submit-btn:disabled {
+      background: #c4aa91;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Success state */
+    .success-screen {
+      display: none;
+      padding: 3rem 2.4rem;
+      text-align: center;
+    }
+
+    .success-icon {
+      width: 64px; height: 64px;
+      background: var(--success);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+      animation: pop 0.4s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    .success-icon svg {
+      width: 30px; height: 30px;
+      stroke: #fff;
+      stroke-width: 2.5;
+      fill: none;
+    }
+
+    @keyframes pop {
+      from { opacity: 0; transform: scale(0.5); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .success-screen h2 {
+      font-family: 'Noto Serif Malayalam', serif;
+      font-size: 1.6rem;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .success-screen p {
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .success-screen .order-summary {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 1rem 1.4rem;
+      margin: 1.4rem 0;
+      text-align: left;
+    }
+
+    .order-summary .row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      padding: 0.3rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .order-summary .row:last-child { border-bottom: none; }
+    .order-summary .row .label { color: var(--ink-soft); }
+    .order-summary .row .value { font-weight: 600; color: var(--ink); }
+
+    .another-btn {
+      background: none;
+      border: 1.5px solid var(--border);
+      padding: 0.6rem 1.4rem;
+      border-radius: 3px;
+      font-family: 'Noto Serif Malayalam', Georgia, serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .another-btn:hover { border-color: var(--spice); color: var(--spice); }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 1.4rem 0;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" id="card">
+
+  <!-- Header -->
+  <div class="card-top">
+    <img class="hero-img" src="biriyani.jpg" alt="ബിരിയാണി ചലഞ്ച്"/>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
+
+  <!-- Form -->
+  <div class="card-body" id="formBody">
+    <div class="field">
+      <label for="name">പേര് <span class="req">*</span></label>
+      <input type="text" id="name" autocomplete="name" inputmode="text"/>
+      <div class="field-hint" id="nameHint"></div>
+    </div>
+
+    <div class="field">
+      <label for="phone">ഫോൺ നമ്പർ <span class="req">*</span></label>
+      <input type="tel" id="phone" autocomplete="tel" inputmode="numeric" maxlength="15"/>
+      <div class="field-hint" id="phoneHint"></div>
+    </div>
+
+    <div class="field">
+      <label for="qty">ബിരിയാണിയുടെ എണ്ണം <span class="req">*</span></label>
+      <input type="number" id="qty" inputmode="numeric" min="1" max="999"/>
+      <div class="field-hint" id="qtyHint"></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <button class="submit-btn" id="submitBtn" onclick="handleSubmit()">
+      സമർപ്പിക്കുക →
+    </button>
+  </div>
+
+  <!-- Success Screen -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h2>ഓർഡർ ലഭിച്ചു!</h2>
+    <p>നിങ്ങളുടെ ബിരിയാണി ഓർഡർ സ്വീകരിച്ചു.</p>
+    <p> ഈ ഉദ്യമത്തിൽ പങ്കുചേർന്നതിന് നന്ദി. </p>
+
+    <div class="order-summary" id="orderSummary"></div>
+
+    <button class="another-btn" onclick="resetForm()">വീണ്ടും സമർപ്പിക്കുക</button>
+  </div>
+
+</div>
+
+<script>
+  // ─── CONFIGURATION ───────────────────────────────────────────────
+  // Replace this URL with your Google Apps Script Web App URL after setup
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx9191CasVOv491ucVFP2FiusTu1CER4-m3ULvbNAIqFlq00USQcBtnPT06p0GSaPQqTA/exec";
+  // ─────────────────────────────────────────────────────────────────
+
+  const fields = {
+    name:  { el: document.getElementById('name'),  hint: document.getElementById('nameHint')  },
+    phone: { el: document.getElementById('phone'), hint: document.getElementById('phoneHint') },
+    qty:   { el: document.getElementById('qty'),   hint: document.getElementById('qtyHint')   },
+  };
+
+  // Allow only digits for phone
+  fields.phone.el.addEventListener('input', e => {
+    e.target.value = e.target.value.replace(/[^0-9+\- ]/g, '');
+    updateProgress();
+  });
+
+  // Allow only digits for qty
+  fields.qty.el.addEventListener('input', e => {
+    e.target.value = e.target.value.replace(/[^0-9]/g, '');
+    updateProgress();
+  });
+
+  // Update progress bar as fields are filled
+  Object.values(fields).forEach(f => {
+    f.el.addEventListener('input', updateProgress);
+    f.el.addEventListener('blur', () => validateField(f.el.id));
+  });
+
+  function updateProgress() {
+    const filled = Object.values(fields).filter(f => f.el.value.trim() !== '').length;
+    document.getElementById('progress').style.width = (filled / 3 * 100) + '%';
+  }
+
+  function validateField(id) {
+    const { el, hint } = fields[id];
+    const val = el.value.trim();
+    let msg = '';
+
+    if (id === 'name' && val === '') msg = 'പേര് നിർബന്ധമാണ്';
+    if (id === 'phone') {
+      if (val === '') msg = 'ഫോൺ നമ്പർ നിർബന്ധമാണ്';
+      else if (!/^[0-9+\-\s]{7,15}$/.test(val)) msg = 'സാധുവായ ഫോൺ നമ്പർ നൽകുക';
+    }
+    if (id === 'qty') {
+      if (val === '') msg = 'ബിരിയാണിയുടെ എണ്ണം നിർബന്ധമാണ്';
+      else if (parseInt(val) < 1) msg = 'കുറഞ്ഞത് 1 ബിരിയാണി.';
+    }
+
+    hint.textContent = msg;
+    el.classList.toggle('error', msg !== '');
+    return msg === '';
+  }
+
+  function validateAll() {
+    return ['name', 'phone', 'qty'].map(id => validateField(id)).every(Boolean);
+  }
+
+  async function handleSubmit() {
+    if (!validateAll()) return;
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span> സമർപ്പിക്കുന്നു…';
+
+    const payload = {
+      name:  fields.name.el.value.trim(),
+      phone: fields.phone.el.value.trim(),
+      qty:   fields.qty.el.value.trim(),
+    };
+
+    try {
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      showSuccess(payload);
+    } catch (err) {
+      btn.disabled = false;
+      btn.innerHTML = 'Place Order →';
+      fields.name.hint.textContent = 'Submission failed. Please try again.';
+    }
+  }
+
+  function showSuccess(data) {
+    document.getElementById('formBody').style.display = 'none';
+    const ss = document.getElementById('successScreen');
+    ss.style.display = 'block';
+    document.getElementById('orderSummary').innerHTML = `
+      <div class="row"><span class="label">പേര്</span><span class="value">${data.name}</span></div>
+      <div class="row"><span class="label">ഫോൺ</span><span class="value">${data.phone}</span></div>
+      <div class="row"><span class="label">ബിരിയാണി</span><span class="value">${data.qty}</span></div>
+    `;
+  }
+
+  function resetForm() {
+    Object.values(fields).forEach(f => {
+      f.el.value = '';
+      f.hint.textContent = '';
+      f.el.classList.remove('error');
+    });
+    document.getElementById('progress').style.width = '0%';
+    document.getElementById('submitBtn').disabled = false;
+    document.getElementById('submitBtn').innerHTML = 'സമർപ്പിക്കുക →';
+    document.getElementById('formBody').style.display = 'block';
+    document.getElementById('successScreen').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
